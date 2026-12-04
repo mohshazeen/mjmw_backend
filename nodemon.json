@@ -1,0 +1,14 @@
+{
+  "watch": [
+    "server.js",
+    "config",
+    "controllers",
+    "middleware",
+    "models",
+    "routes",
+    "utils",
+    ".env"
+  ],
+  "ext": "js,mjs,cjs,json,env",
+  "ignore": ["node_modules/**"]
+}
