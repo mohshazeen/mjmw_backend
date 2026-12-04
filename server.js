@@ -132,6 +132,9 @@ const allowedOrigins = new Set([
     "https://www.mjmw.lk",
     "https://admin.mjmw.lk",
     "https://www.admin.mjmw.lk",
+    "https://mjmw-frontend.vercel.app/",
+    "https://mjmw.vercel.app/",
+
 
     // Local development
     "http://localhost:3000",
