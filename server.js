@@ -126,29 +126,32 @@ const envAllowedOrigins = [
     .map((item) => item.trim().replace(/\/+$/, "").toLowerCase())
     .filter(Boolean);
 
-const allowedOrigins = new Set([
-    // Production
-    "https://mjmw.lk",
-    "https://www.mjmw.lk",
-    "https://admin.mjmw.lk",
-    "https://www.admin.mjmw.lk",
-    "https://mjmw-frontend.vercel.app/",
-    "https://mjmw.vercel.app/",
+const allowedOrigins = new Set(
+    [
+        // Production
+        "https://mjmw.lk",
+        "https://www.mjmw.lk",
+        "https://admin.mjmw.lk",
+        "https://www.admin.mjmw.lk",
+        "https://mjmw-frontend.vercel.app",
+        "https://mjmw.vercel.app",
 
+        // Local development
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:8081",
 
-    // Local development
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "http://localhost:8081",
+        // Mobile WebView / hybrid containers
+        "capacitor://localhost",
+        "ionic://localhost",
+        "http://localhost",
+        "https://localhost",
 
-    // Mobile WebView / hybrid containers
-    "capacitor://localhost",
-    "ionic://localhost",
-    "http://localhost",
-    "https://localhost",
-
-    ...envAllowedOrigins,
-]);
+        ...envAllowedOrigins,
+    ]
+        .map((item) => String(item).trim().replace(/\/+$/, "").toLowerCase())
+        .filter(Boolean)
+);
 
 const mobileAndDevOriginPatterns = [
     /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
